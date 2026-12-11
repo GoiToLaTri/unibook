@@ -1,0 +1,7 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+  
+overrides:
+  eslint: ^9.39.5
+  typescript: ~5.8.0
