@@ -1,18 +1,21 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "module": "Node16",
-    "moduleResolution": "Node16",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "outDir": "./dist",
     "rootDir": "./src",
+    "declaration": false,
+    "declarationMap": false,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "strictPropertyInitialization": false,
-    "types": ["node", "jest"],
+    "ignoreDeprecations": "5.0",
+    "skipLibCheck": true,
 
     "paths": {
-      "@repo/shared": ["../../packages/shared/src"],
-      "@repo/shared/*": ["../../packages/shared/src/*"]
+      "@repo/shared": ["../../packages/shared/dist/index.d.ts"],
+      "@repo/shared/*": ["../../packages/shared/dist/*"]
     }
   },
   "include": ["src"],
