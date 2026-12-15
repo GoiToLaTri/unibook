@@ -10,13 +10,14 @@ export class DatabaseService implements OnModuleInit {
     private readonly sequelize: Sequelize,
   ) {}
 
-  async onModuleInit() {
+  async onModuleInit(): Promise<void> {
     try {
       await this.sequelize.authenticate();
 
-      this.logger.log('Database connected successfully');
+      this.logger.log('Database connection established successfully');
     } catch (error) {
-      this.logger.error('Database connection failed', error);
+      this.logger.error('Unable to connect to database', error);
+
       throw error;
     }
   }
