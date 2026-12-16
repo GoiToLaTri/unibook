@@ -7,7 +7,7 @@ set -e
 
 echo "Initializing development database..."
 
-mysql -h 127.0.0.1 -P 3306 -u root -p <<'SQL'
+mysql -h 127.0.0.1 -P 3308 -u root -p <<'SQL'
 
 -- Create database
 CREATE DATABASE IF NOT EXISTS unibook;

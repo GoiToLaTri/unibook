@@ -7,6 +7,7 @@ import { ConfigModule } from '@nestjs/config';
 import { DatabaseModule } from './modules/database/database.module.js';
 import { SequelizeModule } from '@nestjs/sequelize';
 import { AppConfig } from './common/config/app.config.js';
+import { UserModule } from './modules/user/user.module.js';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { AppConfig } from './common/config/app.config.js';
       logging: false,
     }),
     DatabaseModule,
+    UserModule,
   ],
   controllers: [AppController],
   providers: [
