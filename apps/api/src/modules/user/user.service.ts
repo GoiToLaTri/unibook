@@ -1,9 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import { UserResponse } from '@repo/shared';
 import { CreateUserDto } from './dto/create-user.dto.js';
 
-@Injectable()
-export class UserService {
-  createUser(createUserDto: CreateUserDto) {
-    return { message: 'User created successfully', data: createUserDto };
-  }
+export interface UserService {
+  createUser(createUserDto: CreateUserDto): Promise<UserResponse>;
 }
+
+export const USER_SERVICE = Symbol('USER_SERVICE');

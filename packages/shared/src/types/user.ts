@@ -8,6 +8,8 @@ export type User = {
   displayId: string;
   provider: 'GOOGLE' | 'FACEBOOK' | 'GITHUB' | 'UNIBOOK';
   role: 'READER' | 'ADMIN' | 'AUTHOR';
-  createdAt: string;
-  updatedAt: string;
+  createdAt: Date;
+  updatedAt: Date;
 };
+
+export type UserResponse = Omit<User, 'password'>;
