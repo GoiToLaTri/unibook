@@ -6,6 +6,9 @@
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
+  "imports": {
+    "#common/*": "./dist/common/*"
+  },
   "scripts": {
     "build": "nest build",
     "deploy": "nest deploy",

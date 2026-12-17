@@ -6,6 +6,7 @@ import {
   HttpStatus,
   Logger,
 } from '@nestjs/common';
+import { UniqueConstraintError } from 'sequelize';
 import { Request, Response } from 'express';
 import { ApiResponse } from '@repo/shared';
 
@@ -18,18 +19,34 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const request = ctx.getRequest<Request>();
 
     const status =
-      exception instanceof HttpException
-        ? exception.getStatus()
-        : HttpStatus.INTERNAL_SERVER_ERROR;
+      exception instanceof UniqueConstraintError
+        ? HttpStatus.CONFLICT
+        : exception instanceof HttpException
+          ? exception.getStatus()
+          : HttpStatus.INTERNAL_SERVER_ERROR;
 
     const message =
-      exception instanceof HttpException
-        ? exception.getResponse()
-        : 'Internal server error';
+      exception instanceof UniqueConstraintError
+        ? 'A record with a conflicting unique value already exists'
+        : exception instanceof HttpException
+          ? exception.getResponse()
+          : 'Internal server error';
 
-    // Ghi log lỗi để debug (có thể tùy chỉnh)
+    const databaseErrorCode =
+      typeof exception === 'object' &&
+      exception !== null &&
+      'parent' in exception &&
+      typeof exception.parent === 'object' &&
+      exception.parent !== null &&
+      'code' in exception.parent &&
+      typeof exception.parent.code === 'string'
+        ? exception.parent.code
+        : undefined;
+    const errorName =
+      exception instanceof Error ? exception.name : 'Unknown exception';
+
     this.logger.error(
-      `${request.method} ${request.url}`,
+      `${request.method} ${request.url} - ${errorName}${databaseErrorCode ? ` (${databaseErrorCode})` : ''}`,
       exception instanceof Error ? exception.stack : exception,
     );
 
