@@ -1,10 +1,19 @@
-import { Body, Controller, Inject, Post, Req } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Inject,
+  Post,
+  Req,
+  UseFilters,
+} from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { USER_SERVICE, type UserService } from './user.service.js';
 import { ApiResponse, UserResponse } from '@repo/shared';
 import { type Request } from 'express';
+import { UserExceptionFilter } from './exception/index.js';
 
 @Controller('users')
+@UseFilters(UserExceptionFilter)
 export class UserController {
   constructor(
     @Inject(USER_SERVICE)
